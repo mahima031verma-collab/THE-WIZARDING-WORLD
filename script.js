@@ -189,7 +189,7 @@ function initSortingCeremony() {
   const quizBox = document.getElementById("sorting-quiz");
   const resultBox = document.getElementById("sorting-result");
   const startBtn = document.getElementById("start-sorting-btn");
-  const retakeBtn = document.getElementById("retake-sorting-btn");
+  const exploreSortedBtn = document.getElementById("explore-sorted-house-btn");
 
   const progressEl = document.getElementById("sorting-progress");
   const questionEl = document.getElementById("sorting-question");
@@ -197,6 +197,7 @@ function initSortingCeremony() {
 
   let currentIndex = 0;
   let scores = { gryffindor: 0, slytherin: 0, ravenclaw: 0, hufflepuff: 0 };
+  let sortedHouse = "gryffindor";
 
   function showSortingQuestion() {
     const item = sortingQuestions[currentIndex];
@@ -240,10 +241,12 @@ function initSortingCeremony() {
     }
 
     const chosen = houseInfo[bestHouse];
+    sortedHouse = bestHouse;
     document.getElementById("sorting-badge").textContent = chosen.symbol;
     document.getElementById("sorting-house-name").textContent = chosen.name;
     document.getElementById("sorting-qualities").textContent = chosen.qualities;
     document.getElementById("sorting-desc").textContent = chosen.desc;
+    exploreSortedBtn.textContent = "EXPLORE " + chosen.name;
 
     quizBox.classList.add("hidden");
     resultBox.classList.remove("hidden");
@@ -258,18 +261,16 @@ function initSortingCeremony() {
     showSortingQuestion();
   });
 
-  retakeBtn.addEventListener("click", function () {
-    currentIndex = 0;
-    scores = { gryffindor: 0, slytherin: 0, ravenclaw: 0, hufflepuff: 0 };
-    resultBox.classList.add("hidden");
-    quizBox.classList.remove("hidden");
-    showSortingQuestion();
+  exploreSortedBtn.addEventListener("click", function () {
+    openHouseDetails(sortedHouse);
   });
 }
 
 /* =========================================================
    5. THE FOUR MAGICAL HOUSES (POPUP DETAILS)
    ========================================================= */
+let openHouseDetails = function () {};
+
 function initHouseCards() {
   const houseDetails = {
     gryffindor: {
@@ -302,18 +303,24 @@ function initHouseCards() {
     }
   };
 
+  openHouseDetails = function (houseKey) {
+    const data = houseDetails[houseKey];
+    if (!data) return;
+
+    const html =
+      "<p><strong>House Colours:</strong> " + data.colors + "</p>" +
+      "<p><strong>Founder:</strong> " + data.founder + "</p>" +
+      "<p><strong>Common Room:</strong> " + data.commonRoom + "</p>" +
+      "<p style='margin-top:0.8rem;'>" + data.story + "</p>";
+
+    openInfoModal("Noble Academy House", data.title, html);
+  };
+
   const buttons = document.querySelectorAll(".open-house-btn");
   for (let i = 0; i < buttons.length; i++) {
     buttons[i].addEventListener("click", function () {
       const key = this.getAttribute("data-house");
-      const data = houseDetails[key];
-      const html =
-        "<p><strong>House Colours:</strong> " + data.colors + "</p>" +
-        "<p><strong>Founder:</strong> " + data.founder + "</p>" +
-        "<p><strong>Common Room:</strong> " + data.commonRoom + "</p>" +
-        "<p style='margin-top:0.8rem;'>" + data.story + "</p>";
-
-      openInfoModal("Noble Academy House", data.title, html);
+      openHouseDetails(key);
     });
   }
 }
