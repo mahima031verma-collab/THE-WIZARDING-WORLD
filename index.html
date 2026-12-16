@@ -17,6 +17,25 @@
   <!-- Global Ambient Golden Particles Layer -->
   <div id="global-particles" class="particles-layer" aria-hidden="true"></div>
 
+  <!-- Background Academy Voice Audio & Floating Control -->
+  <audio id="academy-audio" loop preload="auto">
+    <source src="academy-voice.m4a" type="audio/mp4" />
+  </audio>
+  <button
+    id="voice-toggle-btn"
+    class="voice-toggle-btn"
+    type="button"
+    aria-pressed="false"
+    aria-label="Toggle academy background voice"
+  >
+    <span class="voice-bars" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+    <span id="voice-toggle-label">Play Academy Voice</span>
+  </button>
+
   <!-- Flying Broomstick Overlay (triggered from More Magic section) -->
   <div id="flying-broom" class="flying-broom" aria-hidden="true">
     <svg viewBox="0 0 180 60" width="170" height="56">

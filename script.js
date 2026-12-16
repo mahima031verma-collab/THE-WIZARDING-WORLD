@@ -7,6 +7,7 @@
 // Wait until the HTML document finishes loading
 document.addEventListener("DOMContentLoaded", function () {
   initParticles();
+  initBackgroundVoice();
   initNavbar();
   initModalSystem();
   initSortingCeremony();
@@ -40,6 +41,68 @@ function initParticles() {
 
     container.appendChild(dot);
   }
+}
+
+/* =========================================================
+   1B. BACKGROUND ACADEMY VOICE AUDIO
+   ========================================================= */
+function initBackgroundVoice() {
+  const audio = document.getElementById("academy-audio");
+  const toggleBtn = document.getElementById("voice-toggle-btn");
+  const labelEl = document.getElementById("voice-toggle-label");
+
+  if (!audio || !toggleBtn || !labelEl) return;
+
+  audio.volume = 0.75;
+  let userPaused = false;
+
+  function updateVoiceUI(isPlaying) {
+    toggleBtn.setAttribute("aria-pressed", String(isPlaying));
+    if (isPlaying) {
+      toggleBtn.classList.add("playing");
+      labelEl.textContent = "Academy Voice: On";
+    } else {
+      toggleBtn.classList.remove("playing");
+      labelEl.textContent = "Play Academy Voice";
+    }
+  }
+
+  function tryPlayVoice() {
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise
+        .then(function () {
+          updateVoiceUI(true);
+        })
+        .catch(function () {
+          // Browser blocked autoplay until first user click
+          updateVoiceUI(false);
+        });
+    }
+  }
+
+  // Toggle voice playback when the button is clicked
+  toggleBtn.addEventListener("click", function (event) {
+    event.stopPropagation();
+    if (audio.paused) {
+      userPaused = false;
+      tryPlayVoice();
+    } else {
+      userPaused = true;
+      audio.pause();
+      updateVoiceUI(false);
+    }
+  });
+
+  // Start background voice on first user interaction if autoplay was blocked
+  document.addEventListener("click", function startOnFirstClick() {
+    if (audio.paused && !userPaused) {
+      tryPlayVoice();
+    }
+  }, { once: true });
+
+  // Attempt automatic playback on page load
+  tryPlayVoice();
 }
 
 /* =========================================================
