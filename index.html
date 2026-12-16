@@ -3,154 +3,932 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Wizarding World</title>
+  <title>The Wizarding Academy | Where Magic Begins</title>
+  <!-- Google Fonts for dark academia typography (with safe fallbacks in CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <canvas id="magic-canvas" aria-hidden="true"></canvas>
+  <!-- Global Ambient Golden Particles Layer -->
+  <div id="global-particles" class="particles-layer" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <nav class="navbar container">
-      <a href="#hero" class="brand">
-        <span class="brand-crest" aria-hidden="true">&#10022;</span>
-        <span>The Wizarding World</span>
+  <!-- Flying Broomstick Overlay (triggered from More Magic section) -->
+  <div id="flying-broom" class="flying-broom" aria-hidden="true">
+    <svg viewBox="0 0 180 60" width="170" height="56">
+      <line x1="15" y1="30" x2="130" y2="26" stroke="#8C5A2B" stroke-width="5" stroke-linecap="round" />
+      <path d="M125 26 Q155 12 175 20 Q160 28 176 34 Q152 42 125 28 Z" fill="#D4AF69" />
+      <rect x="122" y="21" width="8" height="11" rx="2" fill="#702D3C" />
+      <circle cx="15" cy="30" r="4" fill="#D4AF69" />
+    </svg>
+  </div>
+
+  <!-- =========================================================
+       PART 3: FIXED NAVIGATION BAR
+       ========================================================= -->
+  <header id="navbar" class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="nav-brand">
+        <span class="brand-glyph" aria-hidden="true">&#10023;</span>
+        <span class="brand-text">THE WIZARDING ACADEMY</span>
       </a>
-      <ul class="nav-links">
-        <li><a href="#houses">Houses</a></li>
-        <li><a href="#spells">Spellbook</a></li>
-        <li><a href="#sorting">Sorting Ceremony</a></li>
-      </ul>
-      <button id="lumos-toggle" class="btn btn-outline" type="button" aria-pressed="false">
-        Cast Lumos
+
+      <button
+        id="hamburger-btn"
+        class="hamburger"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
-    </nav>
+
+      <nav id="nav-menu" class="nav-menu" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#houses" class="nav-link">Houses</a></li>
+          <li><a href="#classrooms" class="nav-link">Classrooms</a></li>
+          <li><a href="#wand" class="nav-link">My Wand</a></li>
+          <li><a href="#library" class="nav-link">Library</a></li>
+          <li><a href="#thought-tree" class="nav-link">Thought Tree</a></li>
+          <li><a href="#house-cup" class="nav-link">House Cup</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section id="hero" class="hero container">
-      <p class="eyebrow">Hogwarts School of Witchcraft &amp; Wizardry</p>
-      <h1>Step Into <span>The Wizarding World</span></h1>
-      <p class="hero-subtitle">
-        Explore the four noble houses, practice ancient charms in the interactive spellbook,
-        and let the Sorting Hat reveal where your true allegiance lies.
-      </p>
-      <div class="hero-actions">
-        <a href="#sorting" class="btn btn-primary">Begin Sorting Ceremony</a>
-        <a href="#spells" class="btn btn-secondary">Open Spellbook</a>
+    <!-- =========================================================
+         PART 4: HERO SECTION - ENTER THE ACADEMY
+         ========================================================= -->
+    <section id="home" class="hero">
+      <div class="hero-sky" aria-hidden="true">
+        <div class="moon"></div>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+
+        <!-- Floating Candles -->
+        <div class="floating-candles">
+          <div class="candle c1"><span class="flame"></span></div>
+          <div class="candle c2"><span class="flame"></span></div>
+          <div class="candle c3"><span class="flame"></span></div>
+          <div class="candle c4"><span class="flame"></span></div>
+          <div class="candle c5"><span class="flame"></span></div>
+          <div class="candle c6"><span class="flame"></span></div>
+        </div>
+
+        <!-- Animated Owl -->
+        <div class="hero-owl" title="Academy Messenger Owl">
+          <svg viewBox="0 0 80 60" width="68" height="52">
+            <ellipse cx="40" cy="34" rx="14" ry="18" fill="#EAE6DC" stroke="#D4AF69" stroke-width="1.5" />
+            <path d="M26 30 Q6 14 14 36 Q22 38 28 36 Z" fill="#D8D0C0" class="owl-wing-left" />
+            <path d="M54 30 Q74 14 66 36 Q58 38 52 36 Z" fill="#D8D0C0" class="owl-wing-right" />
+            <circle cx="35" cy="24" r="3.2" fill="#080D1C" />
+            <circle cx="45" cy="24" r="3.2" fill="#080D1C" />
+            <circle cx="35" cy="23" r="1" fill="#D4AF69" />
+            <circle cx="45" cy="23" r="1" fill="#D4AF69" />
+            <polygon points="40,26 37,31 43,31" fill="#D4AF69" />
+          </svg>
+        </div>
+
+        <!-- Original Castle Silhouette SVG -->
+        <svg class="hero-castle" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="castleGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#171E36" />
+              <stop offset="100%" stop-color="#060A15" />
+            </linearGradient>
+          </defs>
+          <!-- Distant Mountains -->
+          <path d="M0,420 L0,310 L180,250 L360,315 L560,240 L780,305 L990,245 L1200,300 L1200,420 Z" fill="#0D1326" />
+          <!-- Main Castle Body -->
+          <path
+            d="M250,420 L250,255 L290,255 L290,175 L315,120 L340,175 L340,240 L410,240 L410,190 L445,190 L445,125 L475,55 L505,125 L505,190 L550,190 L550,150 L585,150 L585,78 L610,25 L635,78 L635,150 L675,150 L675,205 L735,205 L735,140 L760,82 L785,140 L785,220 L860,220 L860,180 L885,130 L910,180 L910,260 L960,260 L960,420 Z"
+            fill="url(#castleGrad)"
+            stroke="#273257"
+            stroke-width="2"
+          />
+          <!-- Glowing Castle Windows -->
+          <g class="castle-windows" fill="#D4AF69">
+            <rect x="309" y="195" width="12" height="22" rx="6" />
+            <rect x="468" y="145" width="14" height="24" rx="7" />
+            <rect x="468" y="215" width="14" height="24" rx="7" />
+            <rect x="603" y="95" width="14" height="26" rx="7" />
+            <rect x="603" y="175" width="14" height="28" rx="7" />
+            <rect x="598" y="255" width="24" height="36" rx="12" />
+            <rect x="754" y="155" width="12" height="22" rx="6" />
+            <rect x="879" y="195" width="12" height="22" rx="6" />
+            <rect x="370" y="280" width="14" height="26" rx="7" />
+            <rect x="430" y="280" width="14" height="26" rx="7" />
+            <rect x="700" y="275" width="14" height="26" rx="7" />
+            <rect x="795" y="275" width="14" height="26" rx="7" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="container hero-content fade-in-up">
+        <p class="hero-tagline">Where Magic Begins and Imagination Never Ends.</p>
+        <h1 class="hero-title">WELCOME TO THE WIZARDING ACADEMY</h1>
+        <p class="hero-description">
+          Beyond the ordinary lies a world of spells, secrets, courage and endless possibilities.
+          Your magical journey begins here.
+        </p>
+        <div class="hero-buttons">
+          <a href="#sorting" class="btn btn-gold">ENTER THE ACADEMY</a>
+          <a href="#sorting" class="btn btn-outline-gold">DISCOVER YOUR HOUSE</a>
+        </div>
+      </div>
+
+      <a href="#sorting" class="scroll-indicator" aria-label="Scroll down">
+        <span>Scroll to Begin</span>
+        <span class="scroll-arrow">&#8595;</span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         PART 5: SORTING HAT CEREMONY
+         ========================================================= -->
+    <section id="sorting" class="section section-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">The Great Hall</span>
+          <h2 class="section-title">THE SORTING CEREMONY</h2>
+          <p class="section-subtitle">
+            Every wizard belongs somewhere. Discover where your magic lies.
+          </p>
+        </div>
+
+        <div class="sorting-box">
+          <div class="sorting-hat-art" aria-hidden="true">
+            <svg viewBox="0 0 220 180" width="190" height="156">
+              <defs>
+                <radialGradient id="hatGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#D4AF69" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#080D1C" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="110" cy="95" r="85" fill="url(#hatGlow)" />
+              <ellipse cx="110" cy="144" rx="88" ry="18" fill="#3D261C" stroke="#D4AF69" stroke-width="2" />
+              <path
+                d="M48,140 C58,100 66,65 86,44 C106,22 126,18 145,28 C126,45 128,62 146,85 C160,104 168,125 172,140 Z"
+                fill="#4F3224"
+                stroke="#D4AF69"
+                stroke-width="2"
+              />
+              <!-- Hat Band & Crease -->
+              <path d="M56,127 Q110,138 164,127" fill="none" stroke="#702D3C" stroke-width="8" />
+              <path d="M78,86 Q105,74 128,88" fill="none" stroke="#2B1810" stroke-width="4" stroke-linecap="round" />
+              <path d="M84,104 Q112,115 138,104" fill="none" stroke="#2B1810" stroke-width="3.5" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <div id="sorting-intro" class="sorting-intro">
+            <p class="sorting-prompt">
+              Place the ancient enchanted hat upon your brow and answer four truthful questions to uncover your rightful house.
+            </p>
+            <button id="start-sorting-btn" class="btn btn-burgundy" type="button">
+              LET THE HAT DECIDE
+            </button>
+          </div>
+
+          <div id="sorting-quiz" class="quiz-box hidden">
+            <p id="sorting-progress" class="quiz-progress"></p>
+            <h3 id="sorting-question" class="quiz-question"></h3>
+            <div id="sorting-options" class="quiz-options"></div>
+          </div>
+
+          <div id="sorting-result" class="sorting-result hidden">
+            <div id="sorting-badge" class="result-badge"></div>
+            <h3 id="sorting-house-name" class="result-house-name"></h3>
+            <p id="sorting-qualities" class="result-qualities"></p>
+            <p id="sorting-desc" class="result-desc"></p>
+            <button id="retake-sorting-btn" class="btn btn-outline-gold" type="button">
+              TRY CEREMONY AGAIN
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="houses" class="section container">
-      <div class="section-heading">
-        <p class="eyebrow">The Four Founders</p>
-        <h2>Hogwarts Houses</h2>
-        <p>Select a house to attune the realm to its crest and values.</p>
-      </div>
-
-      <div class="houses-grid">
-        <article class="house-card active" data-house="gryffindor" tabindex="0">
-          <div class="house-badge">G</div>
-          <h3>Gryffindor</h3>
-          <p class="house-traits">Courage &bull; Bravery &bull; Chivalry</p>
-          <p class="house-desc">
-            Founded by Godric Gryffindor, welcoming those of daring nerve and noble heart.
+    <!-- =========================================================
+         PART 6: THE FOUR MAGICAL HOUSES
+         ========================================================= -->
+    <section id="houses" class="section section-midnight">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">The Four Founders</span>
+          <h2 class="section-title">THE FOUR MAGICAL HOUSES</h2>
+          <p class="section-subtitle">
+            Each noble house guards a proud legacy. Click any crest to inspect its traditions.
           </p>
-          <span class="house-meta">Element: Fire &bull; Relic: Sword of Gryffindor</span>
-        </article>
-
-        <article class="house-card" data-house="slytherin" tabindex="0">
-          <div class="house-badge">S</div>
-          <h3>Slytherin</h3>
-          <p class="house-traits">Ambition &bull; Cunning &bull; Resourcefulness</p>
-          <p class="house-desc">
-            Founded by Salazar Slytherin, home to determined leaders who forge their own destiny.
-          </p>
-          <span class="house-meta">Element: Water &bull; Relic: Locket of Slytherin</span>
-        </article>
-
-        <article class="house-card" data-house="ravenclaw" tabindex="0">
-          <div class="house-badge">R</div>
-          <h3>Ravenclaw</h3>
-          <p class="house-traits">Wisdom &bull; Wit &bull; Learning</p>
-          <p class="house-desc">
-            Founded by Rowena Ravenclaw, celebrating sharp minds, curiosity, and creativity.
-          </p>
-          <span class="house-meta">Element: Air &bull; Relic: Diadem of Ravenclaw</span>
-        </article>
-
-        <article class="house-card" data-house="hufflepuff" tabindex="0">
-          <div class="house-badge">H</div>
-          <h3>Hufflepuff</h3>
-          <p class="house-traits">Loyalty &bull; Patience &bull; Fair Play</p>
-          <p class="house-desc">
-            Founded by Helga Hufflepuff, cherishing steadfast friends, kindness, and dedication.
-          </p>
-          <span class="house-meta">Element: Earth &bull; Relic: Cup of Hufflepuff</span>
-        </article>
-      </div>
-    </section>
-
-    <section id="spells" class="section container">
-      <div class="section-heading">
-        <p class="eyebrow">Charms &amp; Incantations</p>
-        <h2>Interactive Spellbook</h2>
-        <p>Click any incantation to cast its magic across the screen.</p>
-      </div>
-
-      <div class="spells-layout">
-        <div class="spell-buttons" role="list">
-          <button class="spell-btn" type="button" data-spell="lumos">
-            <strong>Lumos</strong>
-            <span>Illuminates the wand tip with starlight</span>
-          </button>
-          <button class="spell-btn" type="button" data-spell="expelliarmus">
-            <strong>Expelliarmus</strong>
-            <span>Disarms an opponent with a scarlet burst</span>
-          </button>
-          <button class="spell-btn" type="button" data-spell="expecto">
-            <strong>Expecto Patronum</strong>
-            <span>Summons a silver-blue guardian aura</span>
-          </button>
-          <button class="spell-btn" type="button" data-spell="leviosa">
-            <strong>Wingardium Leviosa</strong>
-            <span>Levitates enchanted feathers in mid-air</span>
-          </button>
-          <button class="spell-btn" type="button" data-spell="alohomora">
-            <strong>Alohomora</strong>
-            <span>Unlocks sealed chambers with golden sparks</span>
-          </button>
         </div>
 
-        <div class="spell-stage" id="spell-stage" aria-live="polite">
-          <div class="wand-orb" id="wand-orb"></div>
-          <p class="spell-incantation" id="spell-incantation">Ready Your Wand</p>
-          <p class="spell-effect-text" id="spell-effect-text">
-            Choose a charm from the spellbook to witness its enchantment.
-          </p>
+        <div class="houses-grid">
+          <!-- Gryffindor -->
+          <article class="house-card house-gryffindor" data-house="gryffindor">
+            <div class="house-emblem" aria-hidden="true">
+              <svg viewBox="0 0 80 80" width="64" height="64">
+                <circle cx="40" cy="40" r="34" fill="#702D3C" stroke="#D4AF69" stroke-width="2.5" />
+                <text x="40" y="48" text-anchor="middle" font-size="30">&#129409;</text>
+              </svg>
+            </div>
+            <h3>Gryffindor</h3>
+            <p class="house-qualities">Courage &bull; Bravery &bull; Determination</p>
+            <p class="house-colors-label">House Colours: Burgundy &amp; Antique Gold</p>
+            <button class="btn btn-small btn-gold open-house-btn" type="button" data-house="gryffindor">
+              Explore House
+            </button>
+          </article>
+
+          <!-- Slytherin -->
+          <article class="house-card house-slytherin" data-house="slytherin">
+            <div class="house-emblem" aria-hidden="true">
+              <svg viewBox="0 0 80 80" width="64" height="64">
+                <circle cx="40" cy="40" r="34" fill="#174D3B" stroke="#C0C7D1" stroke-width="2.5" />
+                <text x="40" y="48" text-anchor="middle" font-size="30">&#128013;</text>
+              </svg>
+            </div>
+            <h3>Slytherin</h3>
+            <p class="house-qualities">Ambition &bull; Cleverness &bull; Determination</p>
+            <p class="house-colors-label">House Colours: Emerald Green &amp; Silver</p>
+            <button class="btn btn-small btn-gold open-house-btn" type="button" data-house="slytherin">
+              Explore House
+            </button>
+          </article>
+
+          <!-- Ravenclaw -->
+          <article class="house-card house-ravenclaw" data-house="ravenclaw">
+            <div class="house-emblem" aria-hidden="true">
+              <svg viewBox="0 0 80 80" width="64" height="64">
+                <circle cx="40" cy="40" r="34" fill="#142952" stroke="#C58E58" stroke-width="2.5" />
+                <text x="40" y="48" text-anchor="middle" font-size="30">&#129413;</text>
+              </svg>
+            </div>
+            <h3>Ravenclaw</h3>
+            <p class="house-qualities">Wisdom &bull; Intelligence &bull; Creativity</p>
+            <p class="house-colors-label">House Colours: Navy Blue &amp; Bronze</p>
+            <button class="btn btn-small btn-gold open-house-btn" type="button" data-house="ravenclaw">
+              Explore House
+            </button>
+          </article>
+
+          <!-- Hufflepuff -->
+          <article class="house-card house-hufflepuff" data-house="hufflepuff">
+            <div class="house-emblem" aria-hidden="true">
+              <svg viewBox="0 0 80 80" width="64" height="64">
+                <circle cx="40" cy="40" r="34" fill="#232018" stroke="#D9A738" stroke-width="2.5" />
+                <text x="40" y="48" text-anchor="middle" font-size="30">&#129441;</text>
+              </svg>
+            </div>
+            <h3>Hufflepuff</h3>
+            <p class="house-qualities">Loyalty &bull; Kindness &bull; Hard Work</p>
+            <p class="house-colors-label">House Colours: Mustard Yellow &amp; Black</p>
+            <button class="btn btn-small btn-gold open-house-btn" type="button" data-house="hufflepuff">
+              Explore House
+            </button>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="sorting" class="section container">
-      <div class="sorting-panel">
-        <div class="section-heading">
-          <p class="eyebrow">The Great Hall</p>
-          <h2>The Sorting Hat Ceremony</h2>
-          <p>Answer three questions to discover your Hogwarts house.</p>
+    <!-- =========================================================
+         PART 7: MAGICAL CLASSROOMS
+         ========================================================= -->
+    <section id="classrooms" class="section section-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Academy Curriculum</span>
+          <h2 class="section-title">EXPLORE YOUR CLASSROOMS</h2>
+          <p class="section-subtitle">
+            Master potions, defend against dark arts, study enchanted flora, and practise timeless charms.
+          </p>
         </div>
 
-        <div id="quiz-container" class="quiz-container">
-          <p id="quiz-question" class="quiz-question"></p>
-          <div id="quiz-options" class="quiz-options"></div>
-          <div id="quiz-result" class="quiz-result hidden"></div>
+        <div class="classrooms-grid">
+          <!-- 1. Potions Class -->
+          <div class="classroom-card">
+            <div class="classroom-head">
+              <div class="classroom-icon" aria-hidden="true">
+                <svg viewBox="0 0 70 70" width="54" height="54">
+                  <path d="M18 32 C12 38 14 56 35 56 C56 56 58 38 52 32 Z" fill="#174D3B" stroke="#D4AF69" stroke-width="2" />
+                  <ellipse cx="35" cy="31" rx="18" ry="5" fill="#7253A3" stroke="#D4AF69" stroke-width="1.5" />
+                  <circle cx="30" cy="21" r="3" fill="#D4AF69" />
+                  <circle cx="40" cy="17" r="2" fill="#EAE6DC" />
+                </svg>
+              </div>
+              <div>
+                <h3>1. Potions Class</h3>
+                <p>Select <strong>three</strong> ingredients for the cauldron:</p>
+              </div>
+            </div>
+
+            <div id="potion-ingredients" class="ingredient-list">
+              <button type="button" class="ingredient-btn" data-ingredient="Moondew Drop">Moondew Drop</button>
+              <button type="button" class="ingredient-btn" data-ingredient="Phoenix Feather">Phoenix Feather</button>
+              <button type="button" class="ingredient-btn" data-ingredient="Starlight Powder">Starlight Powder</button>
+              <button type="button" class="ingredient-btn" data-ingredient="Dragon Scale">Dragon Scale</button>
+              <button type="button" class="ingredient-btn" data-ingredient="Silver Mint">Silver Mint</button>
+              <button type="button" class="ingredient-btn" data-ingredient="Nightshade Berry">Nightshade Berry</button>
+            </div>
+
+            <p id="selected-ingredients-text" class="helper-text">Selected: 0 / 3</p>
+            <button id="brew-potion-btn" class="btn btn-gold" type="button">BREW POTION</button>
+            <div id="potion-result" class="activity-output"></div>
+          </div>
+
+          <!-- 2. Defence Against Dark Arts -->
+          <div class="classroom-card">
+            <div class="classroom-head">
+              <div class="classroom-icon" aria-hidden="true">
+                <svg viewBox="0 0 70 70" width="54" height="54">
+                  <path d="M35 10 L56 20 V38 C56 50 45 58 35 62 C25 58 14 50 14 38 V20 Z" fill="#702D3C" stroke="#D4AF69" stroke-width="2" />
+                  <path d="M35 22 L39 32 L50 32 L41 38 L44 48 L35 42 L26 48 L29 38 L20 32 L31 32 Z" fill="#D4AF69" />
+                </svg>
+              </div>
+              <div>
+                <h3>2. Defence Against Dark Arts</h3>
+                <p>Test your knowledge of protective spells and creatures.</p>
+              </div>
+            </div>
+
+            <div id="dada-quiz-box" class="dada-box">
+              <p id="dada-question" class="dada-question"></p>
+              <div id="dada-options" class="dada-options"></div>
+              <p id="dada-feedback" class="helper-text"></p>
+              <div class="dada-footer">
+                <span id="dada-score" class="score-pill">Score: 0 / 3</span>
+                <button id="dada-next-btn" class="btn btn-small btn-outline-gold hidden" type="button">
+                  Next Question
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Herbology -->
+          <div class="classroom-card">
+            <div class="classroom-head">
+              <div class="classroom-icon" aria-hidden="true">
+                <svg viewBox="0 0 70 70" width="54" height="54">
+                  <path d="M24 44 L46 44 L42 58 L28 58 Z" fill="#702D3C" stroke="#D4AF69" stroke-width="2" />
+                  <path d="M35 44 C35 28 20 26 20 18 C28 18 35 24 35 32 C35 24 42 18 50 18 C50 26 35 28 35 44 Z" fill="#174D3B" stroke="#D4AF69" stroke-width="1.5" />
+                </svg>
+              </div>
+              <div>
+                <h3>3. Herbology</h3>
+                <p>Click a greenhouse specimen to examine its properties.</p>
+              </div>
+            </div>
+
+            <div class="plants-grid">
+              <button type="button" class="plant-card" data-plant="mandrake">
+                <span class="plant-emoji">&#127793;</span>
+                <strong>Whispering Mandrake</strong>
+              </button>
+              <button type="button" class="plant-card" data-plant="gillyweed">
+                <span class="plant-emoji">&#127807;</span>
+                <strong>Luminous Gillyweed</strong>
+              </button>
+              <button type="button" class="plant-card" data-plant="snare">
+                <span class="plant-emoji">&#127811;</span>
+                <strong>Shadow Vine</strong>
+              </button>
+              <button type="button" class="plant-card" data-plant="moonbloom">
+                <span class="plant-emoji">&#127804;</span>
+                <strong>Silver Moonbloom</strong>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. Charms Class -->
+          <div class="classroom-card">
+            <div class="classroom-head">
+              <div class="classroom-icon" aria-hidden="true">
+                <svg viewBox="0 0 70 70" width="54" height="54">
+                  <line x1="14" y1="56" x2="48" y2="22" stroke="#D4AF69" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="52" cy="18" r="6" fill="#7253A3" stroke="#D4AF69" stroke-width="2" />
+                  <circle cx="56" cy="14" r="2" fill="#EAE6DC" />
+                </svg>
+              </div>
+              <div>
+                <h3>4. Charms Class</h3>
+                <p>Select an incantation below and practise your wandwork.</p>
+              </div>
+            </div>
+
+            <div id="charms-list" class="charms-buttons">
+              <button type="button" class="charm-chip active" data-charm="lumos">Lumos</button>
+              <button type="button" class="charm-chip" data-charm="leviosa">Wingardium Leviosa</button>
+              <button type="button" class="charm-chip" data-charm="alohomora">Alohomora</button>
+              <button type="button" class="charm-chip" data-charm="protego">Protego</button>
+            </div>
+
+            <div id="charm-display" class="charm-display">
+              <h4 id="charm-name">Lumos</h4>
+              <p id="charm-desc">Creates a warm beam of light from the tip of the caster's wand.</p>
+              <div id="charm-spark-orb" class="charm-spark-orb" aria-hidden="true"></div>
+            </div>
+
+            <button id="practise-spell-btn" class="btn btn-gold" type="button">PRACTISE SPELL</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PART 8: DISCOVER YOUR WAND
+         ========================================================= -->
+    <section id="wand" class="section section-wood">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Ollivander's Sanctuary</span>
+          <h2 class="section-title">THE WAND CHOOSES THE WIZARD</h2>
+          <p class="section-subtitle">
+            Every wand has a story. Discover the wand that matches your magical personality.
+          </p>
+        </div>
+
+        <div class="wand-showcase">
+          <div class="wand-gallery" aria-hidden="true">
+            <svg viewBox="0 0 560 90" class="wand-illustration">
+              <line x1="30" y1="22" x2="250" y2="22" stroke="#D4AF69" stroke-width="6" stroke-linecap="round" />
+              <circle cx="32" cy="22" r="5" fill="#702D3C" />
+              <line x1="300" y1="22" x2="530" y2="22" stroke="#C58E58" stroke-width="5" stroke-linecap="round" />
+              <circle cx="302" cy="22" r="5" fill="#174D3B" />
+              <line x1="90" y1="62" x2="470" y2="62" stroke="#9B6E43" stroke-width="7" stroke-linecap="round" />
+              <circle cx="92" cy="62" r="6" fill="#7253A3" stroke="#D4AF69" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <div id="wand-intro" class="wand-intro">
+            <p>Answer three swift questions about your temperament so the ancient wands may sense your affinity.</p>
+            <button id="find-wand-btn" class="btn btn-gold" type="button">FIND MY WAND</button>
+          </div>
+
+          <div id="wand-quiz" class="quiz-box hidden">
+            <p id="wand-progress" class="quiz-progress"></p>
+            <h3 id="wand-question" class="quiz-question"></h3>
+            <div id="wand-options" class="quiz-options"></div>
+          </div>
+
+          <div id="wand-result" class="wand-result hidden">
+            <div class="wand-reveal-beam" aria-hidden="true"></div>
+            <h3 id="wand-title"></h3>
+            <ul class="wand-specs">
+              <li><strong>Wand Wood:</strong> <span id="wand-wood"></span></li>
+              <li><strong>Magical Core:</strong> <span id="wand-core"></span></li>
+              <li><strong>Wand Length:</strong> <span id="wand-length"></span></li>
+              <li><strong>Special Ability:</strong> <span id="wand-ability"></span></li>
+            </ul>
+            <p id="wand-personality" class="wand-personality"></p>
+            <button id="retake-wand-btn" class="btn btn-outline-gold" type="button">
+              TEST ANOTHER AFFINITY
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PART 9: THE FORBIDDEN LIBRARY
+         ========================================================= -->
+    <section id="library" class="section section-library">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Restricted Section</span>
+          <h2 class="section-title">THE FORBIDDEN LIBRARY</h2>
+          <p class="section-subtitle">
+            Search the ancient shelves and open any enchanted tome to read its forgotten secrets.
+          </p>
+        </div>
+
+        <div class="library-controls">
+          <input
+            id="library-search"
+            class="magical-input"
+            type="search"
+            placeholder="Search magical books by title or topic..."
+            aria-label="Search magical books"
+          />
+        </div>
+
+        <div class="floating-books-banner" aria-hidden="true">
+          <span class="floating-book fb1">&#128214;</span>
+          <span class="floating-book fb2">&#128218;</span>
+          <span class="floating-book fb3">&#128220;</span>
+        </div>
+
+        <div id="books-grid" class="books-grid"></div>
+        <p id="library-empty" class="helper-text hidden">No forbidden tomes matched your search.</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PART 10: THE MAGICAL TREE OF THOUGHTS (SIGNATURE FEATURE)
+         ========================================================= -->
+    <section id="thought-tree" class="section section-forest">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Heart of the Enchanted Forest</span>
+          <h2 class="section-title">THE MAGICAL TREE OF THOUGHTS</h2>
+          <p class="tree-tagline">Every thought holds magic. Every wish makes the tree grow.</p>
+          <p class="section-subtitle">
+            Every wizard carries a story. Share your thoughts, dreams, wishes and little secrets,
+            and let them become a part of this magical tree.
+          </p>
+        </div>
+
+        <div class="tree-toolbar">
+          <button id="write-note-btn" class="btn btn-gold" type="button">WRITE YOUR NOTE</button>
+          <div class="thought-counter" aria-live="polite">
+            <span class="leaf-counter-icon">&#10047;</span>
+            <span>Thoughts Shared: <strong id="notes-count">0</strong></span>
+          </div>
+        </div>
+
+        <!-- Enchanted Tree Stage -->
+        <div id="tree-stage" class="tree-stage">
+          <!-- Glowing Leaves Layer (grows dynamically as notes are pinned) -->
+          <div id="tree-glowing-leaves" class="tree-glowing-leaves" aria-hidden="true"></div>
+
+          <!-- Large Ancient Magical Tree SVG -->
+          <svg class="ancient-tree-svg" viewBox="0 0 800 540" aria-label="The Magical Tree of Thoughts">
+            <defs>
+              <radialGradient id="canopyGlow" cx="50%" cy="42%" r="48%">
+                <stop offset="0%" stop-color="#D4AF69" stop-opacity="0.35" />
+                <stop offset="55%" stop-color="#174D3B" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#080D1C" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <!-- Canopy Ambient Glow -->
+            <ellipse cx="400" cy="215" rx="330" ry="190" fill="url(#canopyGlow)" />
+            <!-- Visible Roots -->
+            <path
+              d="M360,440 C310,468 255,485 185,505 M380,445 C355,478 330,500 295,520 M420,445 C445,478 470,500 505,520 M440,440 C490,468 545,485 615,505"
+              fill="none"
+              stroke="#5A3B24"
+              stroke-width="14"
+              stroke-linecap="round"
+            />
+            <!-- Trunk and Wide Branches -->
+            <path
+              d="M360,450 C368,360 368,300 355,245 C315,195 250,165 180,150 M378,270 C340,210 315,145 290,95 M440,450 C432,360 432,300 445,245 C485,195 550,165 620,150 M422,270 C460,210 485,145 510,95 M400,450 L400,220 C400,170 400,120 400,72"
+              fill="none"
+              stroke="#6B472B"
+              stroke-width="26"
+              stroke-linecap="round"
+            />
+            <path
+              d="M355,245 C315,195 250,165 180,150 M445,245 C485,195 550,165 620,150 M378,270 C340,210 315,145 290,95 M422,270 C460,210 485,145 510,95"
+              fill="none"
+              stroke="#8A613E"
+              stroke-width="10"
+              stroke-linecap="round"
+            />
+            <!-- Canopy Foliage Clusters -->
+            <g class="tree-foliage">
+              <ellipse cx="400" cy="145" rx="190" ry="105" fill="#174D3B" opacity="0.88" />
+              <ellipse cx="260" cy="185" rx="125" ry="75" fill="#134232" opacity="0.9" />
+              <ellipse cx="540" cy="185" rx="125" ry="75" fill="#134232" opacity="0.9" />
+              <ellipse cx="400" cy="95" rx="130" ry="68" fill="#1E5F49" opacity="0.85" />
+            </g>
+            <!-- Hanging Fairy Lights on Branches -->
+            <g class="tree-lights" fill="#D4AF69">
+              <circle cx="245" cy="190" r="4.5" />
+              <circle cx="315" cy="125" r="5" />
+              <circle cx="400" cy="90" r="5.5" />
+              <circle cx="485" cy="125" r="5" />
+              <circle cx="555" cy="190" r="4.5" />
+              <circle cx="350" cy="205" r="4" />
+              <circle cx="450" cy="205" r="4" />
+            </g>
+          </svg>
+
+          <!-- Sticky Notes Container (Generated by JavaScript) -->
+          <div id="tree-notes-board" class="tree-notes-board"></div>
+
+          <!-- B. MAGICAL TREE CHATBOT ORB -->
+          <button
+            id="elderwood-orb-btn"
+            class="elderwood-orb-btn"
+            type="button"
+            aria-label="Open Elderwood chatbot"
+          >
+            <span class="orb-core">&#10022;</span>
+            <span class="orb-label">TALK TO THE TREE</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PART 11: THE HOUSE CUP
+         ========================================================= -->
+    <section id="house-cup" class="section section-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Academy Standings</span>
+          <h2 class="section-title">THE BATTLE FOR THE HOUSE CUP</h2>
+          <p class="section-subtitle">
+            Earn points through quick magical challenges and lift the golden trophy for your house.
+          </p>
+        </div>
+
+        <div class="house-cup-layout">
+          <div class="trophy-center">
+            <div class="trophy-glow-wrap" aria-hidden="true">
+              <svg viewBox="0 0 140 160" width="126" height="144">
+                <path d="M35 24 H105 L95 82 C92 98 80 108 70 110 C60 108 48 98 45 82 Z" fill="#D4AF69" stroke="#F1E2C2" stroke-width="2" />
+                <path d="M35 34 C16 34 16 68 39 72" fill="none" stroke="#D4AF69" stroke-width="6" />
+                <path d="M105 34 C124 34 124 68 101 72" fill="none" stroke="#D4AF69" stroke-width="6" />
+                <rect x="62" y="108" width="16" height="24" fill="#D4AF69" />
+                <rect x="42" y="132" width="56" height="14" rx="4" fill="#8E6F36" stroke="#D4AF69" stroke-width="2" />
+              </svg>
+            </div>
+            <p class="cup-leader-label">Leading House: <strong id="cup-leader-name">Gryffindor</strong></p>
+
+            <div class="cup-challenge-box">
+              <label for="cup-house-select">Choose House to Award:</label>
+              <select id="cup-house-select" class="magical-select">
+                <option value="gryffindor">Gryffindor</option>
+                <option value="slytherin">Slytherin</option>
+                <option value="ravenclaw">Ravenclaw</option>
+                <option value="hufflepuff">Hufflepuff</option>
+              </select>
+              <button id="cup-challenge-btn" class="btn btn-gold" type="button">
+                COMPLETE CHALLENGE (+25 PTS)
+              </button>
+              <p id="cup-challenge-msg" class="helper-text"></p>
+            </div>
+          </div>
+
+          <div id="cup-leaderboard" class="cup-leaderboard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PART 12: EXTRA MAGICAL FEATURES
+         ========================================================= -->
+    <section id="more-magic" class="section section-midnight">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Academy Curiosities</span>
+          <h2 class="section-title">MORE MAGIC TO DISCOVER</h2>
+          <p class="section-subtitle">
+            Send Owl Post, glimpse tomorrow's prophecy, inspect the Academy Map, or take flight.
+          </p>
+        </div>
+
+        <div class="extras-grid">
+          <!-- 1. Owl Post -->
+          <div class="extra-card">
+            <h3>1. Owl Post</h3>
+            <p>Send a wax-sealed parchment letter across the castle skies.</p>
+            <input id="owl-recipient" class="magical-input" type="text" placeholder="Recipient wizard's name..." />
+            <textarea id="owl-message" class="magical-textarea" rows="3" placeholder="Write your magical letter..."></textarea>
+            <button id="send-owl-btn" class="btn btn-gold" type="button">SEND LETTER</button>
+          </div>
+
+          <!-- 2. Daily Prophecy -->
+          <div class="extra-card">
+            <h3>2. Daily Prophecy</h3>
+            <p>Gaze into the silver mist to hear a prediction for your day.</p>
+            <div id="prophecy-output" class="prophecy-box">
+              The crystal ball awaits your gaze...
+            </div>
+            <button id="prophecy-btn" class="btn btn-gold" type="button">REVEAL MY PROPHECY</button>
+          </div>
+
+          <!-- 3. Spell Challenge -->
+          <div class="extra-card">
+            <h3>3. Spell Challenge</h3>
+            <p>Match the incantation with its true magical meaning.</p>
+            <p id="spell-challenge-prompt" class="challenge-prompt"></p>
+            <div id="spell-challenge-options" class="challenge-options"></div>
+            <p id="spell-challenge-score" class="score-pill">Matches: 0</p>
+          </div>
+
+          <!-- 4. Marauder-Style Magical Map -->
+          <div class="extra-card extra-card-wide">
+            <h3>4. Marauder-Style Magical Map</h3>
+            <p>Click any academy landmark on the parchment map to reveal its secret notes.</p>
+            <div class="map-wrapper">
+              <svg viewBox="0 0 500 220" class="academy-map-svg">
+                <rect x="4" y="4" width="492" height="212" rx="10" fill="#E8D3A8" stroke="#702D3C" stroke-width="3" />
+                <path d="M40 110 H460 M250 25 V195" stroke="#9D7E51" stroke-width="2" stroke-dasharray="6 4" />
+                <g class="map-hotspot" data-location="library">
+                  <rect x="35" y="30" width="135" height="58" rx="6" fill="#D4AF69" stroke="#4F3224" stroke-width="2" />
+                  <text x="102" y="64" text-anchor="middle" fill="#2A1A10" font-size="14" font-weight="bold">Library</text>
+                </g>
+                <g class="map-hotspot" data-location="classrooms">
+                  <rect x="330" y="30" width="135" height="58" rx="6" fill="#D4AF69" stroke="#4F3224" stroke-width="2" />
+                  <text x="397" y="64" text-anchor="middle" fill="#2A1A10" font-size="14" font-weight="bold">Classrooms</text>
+                </g>
+                <g class="map-hotspot" data-location="courtyard">
+                  <rect x="35" y="132" width="135" height="58" rx="6" fill="#D4AF69" stroke="#4F3224" stroke-width="2" />
+                  <text x="102" y="166" text-anchor="middle" fill="#2A1A10" font-size="14" font-weight="bold">Courtyard</text>
+                </g>
+                <g class="map-hotspot" data-location="forest">
+                  <rect x="330" y="132" width="135" height="58" rx="6" fill="#D4AF69" stroke="#4F3224" stroke-width="2" />
+                  <text x="397" y="166" text-anchor="middle" fill="#2A1A10" font-size="14" font-weight="bold">Enchanted Forest</text>
+                </g>
+              </svg>
+              <p id="map-description" class="map-description">
+                Tap a landmark on the map to reveal footsteps and secrets.
+              </p>
+            </div>
+          </div>
+
+          <!-- 5. Magical Shop -->
+          <div class="extra-card extra-card-wide">
+            <h3>5. Magical Shop</h3>
+            <p>Browse enchanted academy supplies crafted for new scholars.</p>
+            <div class="shop-grid">
+              <div class="shop-item">
+                <span class="shop-icon">&#129668;</span>
+                <strong>Starlight Wand</strong>
+                <span>45 Galleons</span>
+              </div>
+              <div class="shop-item">
+                <span class="shop-icon">&#129509;</span>
+                <strong>Midnight Robes</strong>
+                <span>32 Galleons</span>
+              </div>
+              <div class="shop-item">
+                <span class="shop-icon">&#9879;</span>
+                <strong>Elixir Flasks</strong>
+                <span>18 Galleons</span>
+              </div>
+              <div class="shop-item">
+                <span class="shop-icon">&#128213;</span>
+                <strong>First-Year Grimoire</strong>
+                <span>24 Galleons</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Secret Door Hint Card + Hidden Symbol in Footer -->
+          <div class="extra-card">
+            <h3>6. The Secret Door</h3>
+            <p>Rumour speaks of a tiny hidden golden rune tucked along the academy's lower archway. Seek it out!</p>
+            <button id="secret-hint-btn" class="btn btn-outline-gold" type="button">WHISPER A CLUE</button>
+            <p id="secret-hint-text" class="helper-text"></p>
+          </div>
+
+          <!-- 7. Patronus Quiz -->
+          <div class="extra-card">
+            <h3>7. Patronus Quiz</h3>
+            <p>Answer three questions to conjure your protective silver guardian.</p>
+            <div id="patronus-quiz-area">
+              <button id="start-patronus-btn" class="btn btn-gold" type="button">SUMMON PATRONUS</button>
+            </div>
+          </div>
+
+          <!-- 8. Flying Broomstick -->
+          <div class="extra-card">
+            <h3>8. Flying Broomstick</h3>
+            <p>Mount the enchanted Oakshaft broom and soar across the academy sky.</p>
+            <button id="take-flight-btn" class="btn btn-gold" type="button">TAKE FLIGHT</button>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer container">
-    <p>The Wizarding World &bull; Crafted with HTML, CSS &amp; JavaScript</p>
+  <!-- =========================================================
+       PART 13: FOOTER (Includes Hidden Secret Door Rune)
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="brand-glyph">&#10023;</span>
+        <h3>THE WIZARDING ACADEMY</h3>
+        <p class="footer-tagline">"Where Magic Begins and Imagination Never Ends."</p>
+      </div>
+
+      <div class="footer-owl" aria-hidden="true">
+        <svg viewBox="0 0 60 55" width="48" height="44">
+          <ellipse cx="30" cy="30" rx="14" ry="18" fill="#EAE6DC" stroke="#D4AF69" stroke-width="1.5" />
+          <circle cx="25" cy="23" r="3" fill="#080D1C" />
+          <circle cx="35" cy="23" r="3" fill="#080D1C" />
+          <polygon points="30,25 27,30 33,30" fill="#D4AF69" />
+        </svg>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#houses">Houses</a></li>
+        <li><a href="#classrooms">Classrooms</a></li>
+        <li><a href="#wand">My Wand</a></li>
+        <li><a href="#library">Library</a></li>
+        <li><a href="#thought-tree">Thought Tree</a></li>
+        <li><a href="#house-cup">House Cup</a></li>
+      </ul>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 The Wizarding Academy. Crafted for Magical Discovery.</p>
+        <div class="footer-actions">
+          <!-- Hidden Secret Door Symbol -->
+          <button
+            id="secret-door-btn"
+            class="secret-door-rune"
+            type="button"
+            title="A mysterious golden rune..."
+            aria-label="Secret magical rune"
+          >
+            &#9733;
+          </button>
+          <a href="#home" class="btn btn-small btn-outline-gold">Back to Top &#8593;</a>
+        </div>
+      </div>
+    </div>
   </footer>
+
+  <!-- =========================================================
+       MODALS & POPUPS (Houses, Herbology, Books, Sticky Notes, Owl Post, Secret Door)
+       ========================================================= -->
+  <!-- General Parchment Info Modal -->
+  <div id="info-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="parchment-modal">
+      <button id="close-info-modal" class="modal-close-btn" type="button" aria-label="Close popup">&times;</button>
+      <p id="modal-kicker" class="modal-kicker"></p>
+      <h3 id="modal-title" class="modal-title"></h3>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Sticky Note Creation Popup -->
+  <div id="note-creator-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="note-creator-title">
+    <div class="sticky-popup">
+      <button id="close-note-creator" class="modal-close-btn dark-close" type="button" aria-label="Close note popup">&times;</button>
+      <h3 id="note-creator-title" class="sticky-heading">WHAT'S ON YOUR MIND?</h3>
+      <textarea
+        id="note-text-input"
+        class="sticky-textarea"
+        rows="4"
+        maxlength="180"
+        placeholder="Write your thoughts, dreams, wishes or secrets here..."
+      ></textarea>
+      <p class="emoji-label">Choose a magical mood:</p>
+      <div id="emoji-selector" class="emoji-selector">
+        <button type="button" class="emoji-btn active" data-emoji="😊" data-mood="HAPPY">😊 HAPPY</button>
+        <button type="button" class="emoji-btn" data-emoji="💭" data-mood="THOUGHTFUL">💭 THOUGHTFUL</button>
+        <button type="button" class="emoji-btn" data-emoji="❤️" data-mood="LOVE">❤️ LOVE</button>
+        <button type="button" class="emoji-btn" data-emoji="✨" data-mood="DREAMS">✨ DREAMS</button>
+      </div>
+      <button id="pin-note-btn" class="btn btn-burgundy full-width" type="button">PIN TO TREE</button>
+    </div>
+  </div>
+
+  <!-- Larger Note Reader Popup -->
+  <div id="note-viewer-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="viewer-mood-title">
+    <div class="sticky-popup sticky-viewer">
+      <button id="close-note-viewer" class="modal-close-btn dark-close" type="button" aria-label="Close note">&times;</button>
+      <div id="viewer-emoji" class="viewer-emoji"></div>
+      <h3 id="viewer-mood-title" class="sticky-heading"></h3>
+      <p id="viewer-message" class="viewer-message"></p>
+      <span id="viewer-date" class="viewer-date"></span>
+    </div>
+  </div>
+
+  <!-- ELDERWOOD CHATBOT WINDOW -->
+  <aside id="elderwood-chat" class="elderwood-chat hidden" aria-label="Elderwood Chatbot">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <span class="chat-orb-icon" aria-hidden="true">&#127795;</span>
+        <div>
+          <h4>ELDERWOOD</h4>
+          <p>The ancient voice of the forest</p>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button id="clear-chat-btn" class="chat-action-btn" type="button" title="Clear chat">CLEAR CHAT</button>
+        <button id="close-chat-btn" class="chat-close-btn" type="button" aria-label="Close chat">&times;</button>
+      </div>
+    </div>
+
+    <div id="chat-messages" class="chat-messages"></div>
+
+    <div id="chat-typing" class="chat-typing hidden">Elderwood is thinking...</div>
+
+    <form id="chat-form" class="chat-input-bar">
+      <input
+        id="chat-input"
+        type="text"
+        placeholder="Whisper your thoughts to the tree..."
+        autocomplete="off"
+      />
+      <button type="submit" class="btn btn-small btn-gold">SEND</button>
+    </form>
+  </aside>
 
   <script src="script.js"></script>
 </body>
