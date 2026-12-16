@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wizarding World</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="magic-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <nav class="navbar container">
+      <a href="#hero" class="brand">
+        <span class="brand-crest" aria-hidden="true">&#10022;</span>
+        <span>The Wizarding World</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#houses">Houses</a></li>
+        <li><a href="#spells">Spellbook</a></li>
+        <li><a href="#sorting">Sorting Ceremony</a></li>
+      </ul>
+      <button id="lumos-toggle" class="btn btn-outline" type="button" aria-pressed="false">
+        Cast Lumos
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero container">
+      <p class="eyebrow">Hogwarts School of Witchcraft &amp; Wizardry</p>
+      <h1>Step Into <span>The Wizarding World</span></h1>
+      <p class="hero-subtitle">
+        Explore the four noble houses, practice ancient charms in the interactive spellbook,
+        and let the Sorting Hat reveal where your true allegiance lies.
+      </p>
+      <div class="hero-actions">
+        <a href="#sorting" class="btn btn-primary">Begin Sorting Ceremony</a>
+        <a href="#spells" class="btn btn-secondary">Open Spellbook</a>
+      </div>
+    </section>
+
+    <section id="houses" class="section container">
+      <div class="section-heading">
+        <p class="eyebrow">The Four Founders</p>
+        <h2>Hogwarts Houses</h2>
+        <p>Select a house to attune the realm to its crest and values.</p>
+      </div>
+
+      <div class="houses-grid">
+        <article class="house-card active" data-house="gryffindor" tabindex="0">
+          <div class="house-badge">G</div>
+          <h3>Gryffindor</h3>
+          <p class="house-traits">Courage &bull; Bravery &bull; Chivalry</p>
+          <p class="house-desc">
+            Founded by Godric Gryffindor, welcoming those of daring nerve and noble heart.
+          </p>
+          <span class="house-meta">Element: Fire &bull; Relic: Sword of Gryffindor</span>
+        </article>
+
+        <article class="house-card" data-house="slytherin" tabindex="0">
+          <div class="house-badge">S</div>
+          <h3>Slytherin</h3>
+          <p class="house-traits">Ambition &bull; Cunning &bull; Resourcefulness</p>
+          <p class="house-desc">
+            Founded by Salazar Slytherin, home to determined leaders who forge their own destiny.
+          </p>
+          <span class="house-meta">Element: Water &bull; Relic: Locket of Slytherin</span>
+        </article>
+
+        <article class="house-card" data-house="ravenclaw" tabindex="0">
+          <div class="house-badge">R</div>
+          <h3>Ravenclaw</h3>
+          <p class="house-traits">Wisdom &bull; Wit &bull; Learning</p>
+          <p class="house-desc">
+            Founded by Rowena Ravenclaw, celebrating sharp minds, curiosity, and creativity.
+          </p>
+          <span class="house-meta">Element: Air &bull; Relic: Diadem of Ravenclaw</span>
+        </article>
+
+        <article class="house-card" data-house="hufflepuff" tabindex="0">
+          <div class="house-badge">H</div>
+          <h3>Hufflepuff</h3>
+          <p class="house-traits">Loyalty &bull; Patience &bull; Fair Play</p>
+          <p class="house-desc">
+            Founded by Helga Hufflepuff, cherishing steadfast friends, kindness, and dedication.
+          </p>
+          <span class="house-meta">Element: Earth &bull; Relic: Cup of Hufflepuff</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="spells" class="section container">
+      <div class="section-heading">
+        <p class="eyebrow">Charms &amp; Incantations</p>
+        <h2>Interactive Spellbook</h2>
+        <p>Click any incantation to cast its magic across the screen.</p>
+      </div>
+
+      <div class="spells-layout">
+        <div class="spell-buttons" role="list">
+          <button class="spell-btn" type="button" data-spell="lumos">
+            <strong>Lumos</strong>
+            <span>Illuminates the wand tip with starlight</span>
+          </button>
+          <button class="spell-btn" type="button" data-spell="expelliarmus">
+            <strong>Expelliarmus</strong>
+            <span>Disarms an opponent with a scarlet burst</span>
+          </button>
+          <button class="spell-btn" type="button" data-spell="expecto">
+            <strong>Expecto Patronum</strong>
+            <span>Summons a silver-blue guardian aura</span>
+          </button>
+          <button class="spell-btn" type="button" data-spell="leviosa">
+            <strong>Wingardium Leviosa</strong>
+            <span>Levitates enchanted feathers in mid-air</span>
+          </button>
+          <button class="spell-btn" type="button" data-spell="alohomora">
+            <strong>Alohomora</strong>
+            <span>Unlocks sealed chambers with golden sparks</span>
+          </button>
+        </div>
+
+        <div class="spell-stage" id="spell-stage" aria-live="polite">
+          <div class="wand-orb" id="wand-orb"></div>
+          <p class="spell-incantation" id="spell-incantation">Ready Your Wand</p>
+          <p class="spell-effect-text" id="spell-effect-text">
+            Choose a charm from the spellbook to witness its enchantment.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sorting" class="section container">
+      <div class="sorting-panel">
+        <div class="section-heading">
+          <p class="eyebrow">The Great Hall</p>
+          <h2>The Sorting Hat Ceremony</h2>
+          <p>Answer three questions to discover your Hogwarts house.</p>
+        </div>
+
+        <div id="quiz-container" class="quiz-container">
+          <p id="quiz-question" class="quiz-question"></p>
+          <div id="quiz-options" class="quiz-options"></div>
+          <div id="quiz-result" class="quiz-result hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>The Wizarding World &bull; Crafted with HTML, CSS &amp; JavaScript</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

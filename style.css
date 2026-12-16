@@ -1,0 +1,455 @@
+:root {
+  --bg-deep: #090b14;
+  --bg-card: rgba(18, 22, 38, 0.86);
+  --bg-elevated: rgba(28, 34, 58, 0.92);
+  --text-main: #f3ede0;
+  --text-muted: #b7b2a6;
+  --accent: #d4af37;
+  --accent-soft: rgba(212, 175, 55, 0.18);
+  --accent-glow: rgba(212, 175, 55, 0.45);
+  --border-subtle: rgba(212, 175, 55, 0.25);
+  --radius: 14px;
+  --transition: 0.28s ease;
+}
+
+body[data-house="gryffindor"] {
+  --accent: #e05a47;
+  --accent-soft: rgba(224, 90, 71, 0.18);
+  --accent-glow: rgba(224, 90, 71, 0.45);
+  --border-subtle: rgba(224, 90, 71, 0.35);
+}
+
+body[data-house="slytherin"] {
+  --accent: #38b27b;
+  --accent-soft: rgba(56, 178, 123, 0.18);
+  --accent-glow: rgba(56, 178, 123, 0.45);
+  --border-subtle: rgba(56, 178, 123, 0.35);
+}
+
+body[data-house="ravenclaw"] {
+  --accent: #4e9af1;
+  --accent-soft: rgba(78, 154, 241, 0.18);
+  --accent-glow: rgba(78, 154, 241, 0.45);
+  --border-subtle: rgba(78, 154, 241, 0.35);
+}
+
+body[data-house="hufflepuff"] {
+  --accent: #f0c040;
+  --accent-soft: rgba(240, 192, 64, 0.18);
+  --accent-glow: rgba(240, 192, 64, 0.45);
+  --border-subtle: rgba(240, 192, 64, 0.35);
+}
+
+body.lumos-active {
+  --bg-deep: #14192b;
+  --bg-card: rgba(28, 34, 58, 0.9);
+  --bg-elevated: rgba(40, 48, 80, 0.95);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: radial-gradient(circle at top center, #1b223d 0%, var(--bg-deep) 65%);
+  color: var(--text-main);
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.5s ease;
+}
+
+#magic-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 92%);
+  margin-inline: auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  background: rgba(9, 11, 20, 0.78);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.brand-crest {
+  color: var(--accent);
+  font-size: 1.4rem;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.95rem;
+  transition: color var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.35rem;
+  border-radius: 999px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #0b0d17;
+  box-shadow: 0 0 22px var(--accent-glow);
+}
+
+.btn-secondary {
+  background: var(--accent-soft);
+  color: var(--text-main);
+  border-color: var(--border-subtle);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--border-subtle);
+  padding: 0.5rem 1.05rem;
+}
+
+.hero {
+  text-align: center;
+  padding: 6rem 0 4.5rem;
+}
+
+.eyebrow {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 5vw, 4.1rem);
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+}
+
+.hero h1 span {
+  color: var(--accent);
+  text-shadow: 0 0 28px var(--accent-glow);
+}
+
+.hero-subtitle {
+  max-width: 660px;
+  margin: 0 auto 2rem;
+  color: var(--text-muted);
+  font-size: 1.12rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.section {
+  padding: 4rem 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  margin-bottom: 0.45rem;
+}
+
+.section-heading p {
+  color: var(--text-muted);
+}
+
+.houses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 1.35rem;
+}
+
+.house-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.house-card:hover,
+.house-card:focus-visible,
+.house-card.active {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 0 20px var(--accent-soft);
+  outline: none;
+}
+
+.house-badge {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.house-card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.3rem;
+}
+
+.house-traits {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.house-desc {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  margin-bottom: 1rem;
+}
+
+.house-meta {
+  display: block;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 0.75rem;
+}
+
+.spells-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.spell-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.spell-btn {
+  text-align: left;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+
+.spell-btn:hover,
+.spell-btn.active {
+  background: var(--bg-elevated);
+  border-color: var(--accent);
+  transform: translateX(4px);
+}
+
+.spell-btn strong {
+  font-size: 1.08rem;
+  color: var(--accent);
+}
+
+.spell-btn span {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.spell-stage {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 280px;
+}
+
+.wand-orb {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, var(--accent) 45%, transparent 72%);
+  box-shadow: 0 0 36px var(--accent-glow);
+  margin-bottom: 1.4rem;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+
+.wand-orb.levitate {
+  transform: translateY(-22px) scale(1.1);
+}
+
+.spell-incantation {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.spell-effect-text {
+  color: var(--text-muted);
+  max-width: 36ch;
+}
+
+.sorting-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 2.5rem 1.8rem;
+}
+
+.quiz-container {
+  max-width: 680px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.quiz-question {
+  font-size: 1.25rem;
+  margin-bottom: 1.4rem;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.quiz-option {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.95rem 1.2rem;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+
+.quiz-option:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+.quiz-result h3 {
+  font-size: 1.85rem;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+.quiz-result p {
+  color: var(--text-muted);
+  margin-bottom: 1.4rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 2.2rem 0 3rem;
+  color: var(--text-muted);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.88rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+
+  .spells-layout {
+    grid-template-columns: 1fr;
+  }
+}
